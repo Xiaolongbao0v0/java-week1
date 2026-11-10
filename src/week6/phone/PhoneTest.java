@@ -8,6 +8,31 @@ public class PhoneTest {
 
     public static void main(String[] args) {
         Phone p = new Phone("小米", 60);
+        p.printInfo();
+
+        p.charge(10);
+        p.printInfo();
+
+        p.charge(100);
+        p.printInfo();
+
+        System.out.println(p.use(30));
+
+        System.out.println(p.use(500));
+
+        System.out.println(p.setBattery(50));
+
+        System.out.println(p.setBattery(200));
+
+        System.out.println(p.getBattery());
+        p.printInfo();
+
+        
+
+
+        // 第9步已实验完毕：字段加 private 之前 p.battery = -999 能跑（打印 -999%）；
+        // 加 private 之后这行编译报 "battery 在 Phone 中是 private 访问控制"。
+        // 实验目的已达成，故不保留这两行代码。
 
         // 1. 打印一次，期望：品牌:小米 电量:60%
         // 2. charge(10) 后再打印，期望 70%
