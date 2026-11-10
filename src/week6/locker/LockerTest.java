@@ -8,7 +8,27 @@ public class LockerTest {
     public static void main(String[] args) {
         Locker a = new Locker(3);
         Locker b = new Locker(300);   // 格口号越界，构造方法里应该自动纠正成 1
+        a.printInfo();
 
+        b.printInfo();
+
+        System.out.println(a.store("8888"));
+        a.printInfo();
+
+        System.out.println(a.store("6666"));
+
+        System.out.println(a.pickUp("0000"));
+
+        System.out.println(a.pickUp("8888"));
+        a.printInfo();
+
+        System.out.println(a.pickUp("8888"));
+
+        System.out.println(a.isOccupied());
+        System.out.println(b.isOccupied());
+
+        System.out.println(a.getBoxNo());
+        System.out.println(b.getBoxNo());
         // 1. a.printInfo()，期望：格口:3 状态:空闲
         // 2. b.printInfo()，期望格口是 1（说明构造方法把 300 纠正了）
         // 3. 打印 a.store("8888")，期望 true；再 a.printInfo() 期望 状态:占用 取件码:8888
